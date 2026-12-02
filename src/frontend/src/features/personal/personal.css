@@ -1,0 +1,120 @@
+.personal-home,.personal-public{--personal-accent:var(--primary); --personal-border:var(--border); --personal-muted:var(--muted); font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--text); background:var(--page); box-sizing:border-box; min-height:0; padding:24px 40px 50px; overflow:auto}
+.personal-home{max-width:none; flex:1; min-height:0}
+.personal-home>*{max-width:1260px; margin-left:auto; margin-right:auto}
+.personal-home button,.personal-public button{font:inherit; cursor:pointer; border:1px solid var(--personal-border); background:var(--surface); color:var(--primary); border-radius:9px; padding:9px 14px; transition:background .15s}
+.personal-home button:hover:not(:disabled){background:var(--page)}
+.personal-home button:disabled{opacity:.48; cursor:not-allowed}
+.personal-home button.personal-primary{background:var(--primary); color:var(--on-accent); border-color:var(--success-border)}
+.personal-home button.personal-danger{color:var(--danger)}
+.personal-home a,.personal-public a{color:var(--primary); text-decoration:none}
+.personal-home a:hover,.personal-public a:hover{text-decoration:underline}
+.personal-home h1,.personal-home h2,.personal-home h3,.personal-public h1,.personal-public h2,.personal-public h3{color:var(--text); line-height:1.3}
+.personal-home h1{font-size:28px; margin:8px 0}
+.personal-home h2{font-size:19px; margin:0 0 7px}
+.personal-home h3{font-size:17px; margin:12px 0}
+.personal-home p{line-height:1.7; color:var(--personal-muted); margin:7px 0}
+.personal-home small{display:block; color:var(--personal-muted); line-height:1.65}
+.personal-hero{display:flex; align-items:center; justify-content:space-between; gap:25px; padding:3px 0 15px}
+.personal-eyebrow{font-size:11px; letter-spacing:.17em; color:var(--secondary); font-weight:700}
+.personal-tabs{display:flex; gap:28px; border-bottom:1px solid var(--personal-border); margin-bottom:17px}
+.personal-tabs button{border:0!important; border-radius:0!important; background:transparent!important; padding:12px 2px!important; color:var(--personal-muted)}
+.personal-tabs button[aria-current=page]{border-bottom:3px solid var(--success-border)!important; font-weight:700; color:var(--primary)}
+.personal-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:10px}
+.personal-stats>div{background:var(--surface); border:1px solid var(--personal-border); border-radius:12px; padding:13px 20px}
+.personal-stats strong{display:block; font-size:28px; font-weight:600}
+.personal-stats span{display:block; font-size:13px; color:var(--personal-muted); margin-top:6px}
+.personal-stats>div:nth-child(n+5){display:flex;align-items:center;gap:10px;padding:7px 16px;background:transparent;border-color:transparent;box-shadow:none}.personal-stats>div:nth-child(n+5) strong{font-size:18px;color:var(--secondary)}.personal-stats>div:nth-child(n+5) span{font-size:11px;margin:0}
+.personal-stat-note{font-size:11px; margin-bottom:20px!important}
+.personal-section-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px}
+.personal-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:18px; margin:16px 0 20px}
+.personal-card{background:var(--surface); border:1px solid var(--personal-border); border-radius:14px; padding:23px; margin-bottom:18px; min-width:0}
+.personal-grid .personal-card{margin-bottom:0}
+.personal-tag{display:inline-block; font-size:11px; background:var(--page); color:var(--primary); border-radius:6px; padding:5px 8px}
+.personal-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:13px}
+.personal-row .personal-actions,.personal-section-head .personal-actions{margin-top:0}
+.personal-filter{display:flex; gap:8px; margin:10px 0}
+.personal-filter button[aria-pressed=true]{background:var(--page); color:var(--primary)}
+.personal-two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; margin-top:20px}
+.personal-two-col>div,.personal-two-col>section{min-width:0}
+.personal-row{display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid var(--border); padding:15px 0}
+.personal-row:last-child{border-bottom:0}
+.personal-row>div:first-child{min-width:0; overflow-wrap:anywhere}
+.personal-row strong{font-weight:600; font-size:14px}
+.personal-empty{text-align:center; padding:32px 18px; color:var(--personal-muted)}
+.personal-error{border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--danger)!important; padding:13px; margin:14px 0!important}
+.personal-success{color:var(--primary)!important; background:var(--page); padding:12px; border-radius:9px}
+.personal-muted{color:var(--personal-muted); opacity:.8}
+.personal-form{max-width:800px}
+.personal-form label{display:block; font-size:13px; font-weight:600; margin:16px 0; color:var(--text)}
+.personal-form input,.personal-form select,.personal-form textarea,.personal-search input{box-sizing:border-box; width:100%; display:block; padding:11px 12px; margin-top:7px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; resize:vertical}
+.personal-form fieldset,fieldset.personal-form{border:0; padding:0; margin:0; min-width:0}
+.personal-form small{font-weight:400; margin-top:6px}
+.personal-search{display:flex; gap:10px; margin:18px 0}
+.personal-search input{margin:0; max-width:470px}
+.personal-avatar{display:inline-flex!important; align-items:center; justify-content:center; width:50px; height:50px; flex-shrink:0; border-radius:14px!important; background:var(--page)!important; color:var(--primary); font-size:23px; overflow:hidden; padding:0!important}
+.personal-avatar.large{width:58px; height:58px; font-size:26px}
+.personal-avatar img{width:100%; height:100%; object-fit:cover}
+.personal-image-placeholder{display:inline-block; padding:15px; background:var(--page); color:var(--secondary); font-size:12px}
+.personal-profile-editor{max-width:850px!important}
+.personal-editor{max-width:1000px!important}
+.personal-blocks>.personal-card{margin-bottom:12px}
+.personal-editor-toolbar{position:sticky; bottom:0; background:var(--surface); backdrop-filter:blur(8px); border-top:1px solid var(--personal-border); padding:17px 0; display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:22px}
+.personal-upload img{display:block; max-width:280px; max-height:180px; object-fit:contain; margin-bottom:10px; border-radius:8px}
+.personal-content p,.personal-preserve{white-space:pre-wrap; overflow-wrap:anywhere}
+.personal-content{font-size:17px; line-height:1.8}
+.personal-content figure{margin:26px 0}
+.personal-content img{display:block; max-width:100%; max-height:800px; border-radius:10px; object-fit:contain}
+.personal-content figcaption{font-size:13px; color:var(--secondary); margin-top:8px}
+.personal-work{border:1px solid var(--personal-border); padding:22px; border-radius:12px; margin:20px 0}
+.personal-work img{max-height:440px}
+.personal-public{max-width:960px; margin:auto; padding:45px 60px; background:var(--surface)}
+.personal-public header{padding:60px 0 30px}
+.personal-public h1{font-size:46px; margin:12px 0}
+.personal-public footer{border-top:1px solid var(--border); color:var(--muted); font-size:12px; padding:22px 0; margin-top:55px}
+.personal-wordmark{font-size:13px; font-weight:600}
+.personal-overlay{position:fixed; inset:0; background:var(--raised); z-index:1400; display:flex; align-items:center; justify-content:center; padding:25px}
+.personal-modal{background:var(--surface); max-height:85vh; overflow:auto; width:560px; border-radius:18px; padding:30px}
+.personal-name{background:none!important; border:0!important; text-align:left; padding:0!important; font-weight:600!important}
+.personal-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0)}
+.personal-home details>summary{cursor:pointer}
+.personal-page-preview{min-height:260px}
+.personal-home button:focus-visible,.personal-home input:focus-visible,.personal-home textarea:focus-visible,.personal-home select:focus-visible{outline:3px solid var(--success-border); outline-offset:2px}
+@media(max-width:900px){.personal-home{padding:24px}
+.personal-stats{grid-template-columns:repeat(4,1fr)}
+.personal-two-col{grid-template-columns:1fr}
+.personal-tabs{gap:15px}
+.personal-row{flex-wrap:wrap}
+.personal-public{padding:30px}}
+@media(max-width:520px){.personal-home{padding:20px 15px}
+.personal-home h1{font-size:26px}
+.personal-hero .personal-avatar{display:none!important}
+.personal-stats{gap:9px;grid-template-columns:repeat(2,1fr)}
+.personal-stats>div{padding:15px 10px}
+.personal-stats strong{font-size:23px}
+.personal-section-head{align-items:flex-start; flex-wrap:wrap}
+.personal-tabs{gap:12px; font-size:13px}
+.personal-public h1{font-size:34px}
+.personal-card{padding:17px}
+.personal-form label{font-size:14px}}
+
+.personal-stat-note summary { width: fit-content; color: var(--muted); cursor: pointer; padding: 3px 0; }
+.personal-stat-note p { max-width: 940px; padding: 8px 0; font-size: 11px; }
+.personal-overview-body { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 25px; align-items: start; }
+.personal-overview-body > section { min-width: 0; }
+.personal-overview-body .personal-grid { grid-template-columns: 1fr; }
+.personal-overview-body .personal-grid .personal-card { padding: 19px; }
+.personal-inbox-col .personal-card { padding: 20px; }
+.personal-inbox-col .personal-card h2 { font-size: 17px; }
+.personal-inbox-col .personal-card p { font-size: 12px; }
+.personal-inbox-col .personal-empty { padding: 22px 10px; border-radius: 8px; background: var(--raised); margin-top: 17px; }
+.personal-inbox-col .personal-card > .personal-section-head > button { font-size: 11px; padding: 5px 9px; }
+@media(max-width:1000px) { .personal-overview-body { grid-template-columns: 1fr; } .personal-inbox-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; } }
+@media(max-width:600px) { .personal-overview-body .personal-grid, .personal-inbox-col { grid-template-columns:1fr; } }
+
+.personal-org-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; align-items: center; }
+.personal-org-card > :not(.personal-actions) { grid-column: 1; }
+.personal-org-card > .personal-tag { justify-self: start; }
+.personal-org-card > h3 { margin: 8px 0 4px; }
+.personal-org-card > .personal-actions { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+.personal-org-card > .personal-actions > button { color: var(--primary); border-color: var(--primary-border); background: var(--primary-soft); }
+@media(max-width:600px) { .personal-org-card { display:block; } .personal-org-card > .personal-actions { margin-top:14px; } }

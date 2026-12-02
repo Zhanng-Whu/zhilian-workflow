@@ -1,0 +1,17 @@
+.identity-management textarea{border:1px solid var(--border); border-radius:7px; padding:9px 11px; min-height:80px; resize:vertical; font:inherit; color:inherit}
+.identity-management form{margin:16px 0; padding-bottom:16px; border-bottom:1px solid var(--border)}
+.identity-list{list-style:none; margin:12px 0; padding:0}
+.identity-list li{display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--border); font-size:13px}
+.identity-list li>div{flex:1; min-width:0; overflow-wrap:anywhere}
+.identity-list button{flex-shrink:0}
+.identity-notice{color:var(--success)!important; background:var(--page); padding:10px; border-radius:7px}
+.identity-editor{background:var(--surface); border-radius:8px; padding:15px}
+.identity-grants{border:1px solid var(--border); border-radius:7px; display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:10px}
+.space-dialog .identity-grants label,.space-dialog .identity-check{flex-direction:row; align-items:center; gap:8px; margin:5px 0}
+.identity-actions{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+.identity-management summary{cursor:pointer; padding:12px 0; font-weight:600; font-size:14px}
+.identity-token{display:block; overflow-wrap:anywhere; background:var(--page); padding:14px; font-size:12px; user-select:all}
+.identity-management .identity-session-meta{max-width:400px; overflow-wrap:anywhere}
+.identity-management .identity-reauth{border:1px solid var(--warning-border); padding:12px; border-radius:8px; background:var(--surface)}
+@media(max-width:500px){.identity-grants{grid-template-columns:1fr}
+.identity-list li{flex-wrap:wrap}}

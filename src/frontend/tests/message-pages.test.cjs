@@ -1,0 +1,28 @@
+const test = require('node:test'), assert = require('node:assert/strict')
+const { emptyMessageWindow, replaceMessagePage, mergeLatestMessages, mergeOlderMessages, compareMessages } = require('../.test-build/features/chat/messagePages.js')
+const message = (n, content='message') => ({id:String(n).padStart(3,'0'),createdAt:'2026-09-16T10:00:00',content})
+const page = (ids, nextCursor=null) => ({items:ids.map(n=>message(n)),nextCursor,hasMore:!!nextCursor})
+test('same-timestamp rows retain deterministic order and duplicate-free older pages', () => {
+ const first=replaceMessagePage(page([3,4,5],'older'))
+ const older=mergeOlderMessages(first,page([1,2,3]),'older')
+ assert.deepEqual(older.items.map(x=>x.id),['001','002','003','004','005']); assert.equal(older.hasMore,false)
+ assert.ok(compareMessages(message(3),message(4))<0)
+})
+test('refresh updates newest records without discarding explicitly loaded older history', () => {
+ const old=replaceMessagePage(page([1,2,3,4,5],'oldest'))
+ const next=mergeLatestMessages(old,{...page([4,5,6],'newest'),items:[message(4,'updated'),message(5),message(6)]})
+ assert.deepEqual(next.items.map(x=>x.id),['001','002','003','004','005','006']);assert.equal(next.items[3].content,'updated');assert.equal(next.nextCursor,'oldest')
+})
+test('long disconnect never silently joins disjoint pages and skips the middle', () => {
+ const old=replaceMessagePage(page([1,2,3],'older'))
+ const gap=mergeLatestMessages(old,page([10,11,12],'gap'))
+ assert.deepEqual(gap.items,old.items);assert.ok(gap.pendingLatest)
+ const jumped=replaceMessagePage(gap.pendingLatest);assert.equal(jumped.nextCursor,'gap')
+ assert.equal(mergeOlderMessages(jumped,page([0]),'older'),jumped,'delayed old-cursor reply cannot alter the new window')
+})
+test('refresh removes deleted rows within its covered range and empty results clear stale content', () => {
+ const old=replaceMessagePage(page([1,2,3,4,5]))
+ const updated=mergeLatestMessages(old,page([3,5,6]))
+ assert.deepEqual(updated.items.map(x=>x.id),['001','002','003','005','006'])
+ assert.deepEqual(mergeLatestMessages(updated,page([])),emptyMessageWindow())
+})

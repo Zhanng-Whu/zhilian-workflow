@@ -1,0 +1,140 @@
+server:
+  port: 8080
+
+debug: false
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/cowoker}
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USER:cowoker}
+    password: ${POSTGRES_PASSWORD}
+  flyway:
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        cache:
+          use_second_level_cache: false
+          use_query_cache: false
+        physical_naming_strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# Chat completions provider.
+ai:
+  provider:
+    api-key: ${AI_PROVIDER_API_KEY:}
+    base-url: ${AI_PROVIDER_BASE_URL:}
+    model: ${AI_PROVIDER_MODEL:}
+    reasoning-effort: ${AI_PROVIDER_REASONING_EFFORT:${DEEPSEEK_REASONING_EFFORT:high}}
+    max-tokens: ${AI_PROVIDER_MAX_TOKENS:${DEEPSEEK_MAX_TOKENS:60000}}
+    timeout-ms: ${AI_PROVIDER_TIMEOUT_MS:${DEEPSEEK_TIMEOUT_MS:300000}}
+
+# Workspace
+workspace:
+  root-path: ${WORKSPACE_ROOT:./workspaces}
+  max-versions-per-file: ${WORKSPACE_MAX_VERSIONS_PER_FILE:10}
+
+# Docker containers
+container:
+  enabled: false
+  user: ${CONTAINER_USER:1000:1000}
+  image-name: ai-workspace
+  workspace-volume-name: ${WORKSPACE_VOLUME_NAME:}
+  network-name: ${AI_CONTAINER_NETWORK:none}
+  memory-limit: 512m
+  cpu-limit: "1"
+  command-timeout-seconds: ${CONTAINER_COMMAND_TIMEOUT_SECONDS:60}
+  command-max-timeout-seconds: ${CONTAINER_COMMAND_MAX_TIMEOUT_SECONDS:300}
+  max-output-length: ${CONTAINER_MAX_OUTPUT_LENGTH:30000}
+
+# Public web access. Some local proxy clients resolve public domains to the
+# benchmark-reserved 198.18.0.0/15 range before transparently forwarding them.
+web-access:
+  allow-synthetic-proxy-addresses: ${WEB_ACCESS_ALLOW_SYNTHETIC_PROXY_ADDRESSES:false}
+
+# Execution queue
+execution:
+  # 单条任务链全局触发次数上限（防止 AI 互相触发的死循环兜底）
+  max-rounds: ${EXECUTION_MAX_ROUNDS:160}
+  max-tool-iterations: ${EXECUTION_MAX_TOOL_ITERATIONS:80}
+  node-timeout-seconds: ${EXECUTION_NODE_TIMEOUT_SECONDS:1800}
+  context-char-limit: ${EXECUTION_CONTEXT_CHAR_LIMIT:900000}
+  stream-key: ${EXECUTION_STREAM_KEY:cowoker:execution}
+  dead-letter-stream-key: ${EXECUTION_DLQ_STREAM_KEY:cowoker:execution:dlq}
+  consumer-group: ${EXECUTION_CONSUMER_GROUP:cowoker-backend}
+  concurrency: ${EXECUTION_CONCURRENCY:10}
+  lock-lease-seconds: ${EXECUTION_LOCK_LEASE_SECONDS:90}
+  pending-idle-seconds: ${EXECUTION_PENDING_IDLE_SECONDS:120}
+  max-deliveries: ${EXECUTION_MAX_DELIVERIES:5}
+  wait-sweep-ms: ${EXECUTION_WAIT_SWEEP_MS:30000}
+
+nacos:
+  enabled: false
+  server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+  namespace: ${NACOS_NAMESPACE:}
+  group: ${NACOS_GROUP:COWOKER}
+  data-id: ${NACOS_DATA_ID:cowoker-runtime.json}
+
+legacy-h2:
+  migration-enabled: ${LEGACY_H2_MIGRATION_ENABLED:false}
+  path: ${LEGACY_H2_PATH:./data/ainodes}
+
+rate-limit:
+  enabled: ${RATE_LIMIT_ENABLED:true}
+  requests-per-minute: ${RATE_LIMIT_REQUESTS_PER_MINUTE:300}
+  redis-budget-ms: ${RATE_LIMIT_REDIS_BUDGET_MS:200}
+  retry-after-ms: ${RATE_LIMIT_RETRY_AFTER_MS:5000}
+  max-local-keys: ${RATE_LIMIT_MAX_LOCAL_KEYS:10000}
+  max-redis-requests: ${RATE_LIMIT_MAX_REDIS_REQUESTS:8}
+
+# Storage retention. Messages, tasks and memory facts are audit data and are
+# retained until explicitly deleted; large derived runtime records are bounded.
+storage:
+  cleanup-initial-delay-ms: ${STORAGE_CLEANUP_INITIAL_DELAY_MS:60000}
+  cleanup-interval-ms: ${STORAGE_CLEANUP_INTERVAL_MS:3600000}
+  max-context-snapshots-per-node: ${STORAGE_MAX_CONTEXT_SNAPSHOTS_PER_NODE:50}
+  max-execution-runs-per-node: ${STORAGE_MAX_EXECUTION_RUNS_PER_NODE:200}
+  outbox-retention-days: ${STORAGE_OUTBOX_RETENTION_DAYS:7}
+  consumed-event-retention-days: ${STORAGE_CONSUMED_EVENT_RETENTION_DAYS:30}
+
+xiaohongshu:
+  timeout-ms: ${XIAOHONGSHU_TIMEOUT_MS:90000}
+  public-asset-base-url: ${XIAOHONGSHU_PUBLIC_ASSET_BASE_URL:http://host.docker.internal:8081/api/integrations/xiaohongshu/assets}
+  # XIAOHONGSHU_CONNECTIONS_JSON is read by the independent endpoint registry.
+  # Different connections can progress independently; each account remains serialized.
+  sync-poll-ms: ${XIAOHONGSHU_SYNC_POLL_MS:250}
+  max-concurrent-connections: ${XIAOHONGSHU_MAX_CONCURRENT_CONNECTIONS:4}
+  connection-gap-ms: ${XIAOHONGSHU_CONNECTION_GAP_MS:3000}
+
+logging:
+  level:
+    root: INFO
+    com.ainodes: INFO
+    org.springframework: INFO
+    org.springframework.web: INFO
+    org.springframework.web.socket: WARN
+    org.hibernate.SQL: WARN
+
+web:
+  trusted-proxies: ${WEB_TRUSTED_PROXIES:}
+  allowed-origins: ${WEB_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+migration:
+  database-user: ${MIGRATION_DATABASE_USER:${POSTGRES_USER:cowoker}}
+  database-password: ${MIGRATION_DATABASE_PASSWORD:${POSTGRES_PASSWORD}}

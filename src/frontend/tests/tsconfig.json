@@ -1,0 +1,26 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "allowImportingTsExtensions": false,
+    "rootDir": "../src",
+    "outDir": "../.test-build"
+  },
+  "include": [
+    "../src/shared/lib/snapshotRefresh.ts",
+    "../src/shared/lib/topicSubscriptions.ts",
+    "../src/features/spaces/workspaceEntry.ts",
+    "../src/features/nodes/xiaohongshuStatus.ts",
+    "../src/features/nodes/xiaohongshuReview.ts",
+    "../src/shared/lib/liveSnapshot.ts",
+    "../src/shared/api/client.ts",
+    "../src/shared/api/scope.ts",
+    "../src/features/nodes/xiaohongshuCache.ts",
+    "../src/features/canvas/storage.ts",
+    "../src/features/canvas/boardApi.ts",
+    "../src/features/nodes/components/attachmentUtils.ts",
+    "../src/features/nodes/xiaohongshuMedia.ts"
+  ]
+}
